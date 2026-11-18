@@ -14,14 +14,12 @@
 
 Steps for using VADR for HRV annotation:
 
-1. Download and install the latest version of VADR, following the
-   instructions on this [page](https://github.com/ncbi/vadr/tree/master).
-   Alternatively, you can use the StaPH-B VADR 1.6.4
-   docker image created by Curtis Kapsak (docker image names:
-   `staphb/vadr:1.6.4` and `staphb/vadr:latest`), available on 
-   [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
-   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
-   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.6.4).
+1. Download and install VADR version 1.7.1 or later (1.7.3
+   recommended), following the instructions on this
+   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions,
+   including 1.6.4 and 1.7, reject the hrvA and hrvC model files, do
+   not support the serotype classification used by these models, and
+   do not have the `--r_file` option used in step 4.
  
 2. Clone the latest HRV VADR model library from this repository. <!-- (current release v1.0)<br/>-->
    `git clone git@github.com:greninger-lab/vadr-models-hrv.git`<br/>
@@ -46,14 +44,8 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
    HRV sequences using the recommended command below. In addition, you
    must indicate the HRV species hrvA, hrvB or hrvC as \<hrv-key\>.
 
-   For hrvA, run:
 ```
-v-annotate.pl -r --r_file <hrv-models-dir-path>/hrvA.rpn.fa --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
-```
-
-   For hrvB or hrvC, run:
-```
-v-annotate.pl -r --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 5. After running the `v-annotate.pl` command in step 4, there will be a number of files
