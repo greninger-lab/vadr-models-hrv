@@ -1,4 +1,4 @@
-MODEL hrvC blastdb:"hrvC.vadr.protein.fa" cmfile:"hrvC.cm" group:"HRV" subgroup:"C" length:"7280"
+MODEL hrvC blastdb:"hrvC.vadr.protein.fa" cmfile:"hrvC.cm" group:":FILE:hrvC.stk" subgroup:":FILE:hrvC.stk" length:"7280"
 FEATURE hrvC type:"gene" coords:"661..7158:+" parent_idx_str:"GBNULL" gene:"POLY"
 FEATURE hrvC type:"CDS" coords:"661..7158:+" parent_idx_str:"GBNULL" gene:"POLY" product:"polyprotein"
 FEATURE hrvC type:"mat_peptide" coords:"661..861:+" parent_idx_str:"1" gene:"POLY" product:"1A" note:"VP4"
