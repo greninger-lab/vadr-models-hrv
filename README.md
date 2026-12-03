@@ -77,9 +77,10 @@ v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --mkey <hrv-key
 * Each HRV model was built from a multiple sequence alignment of rhinovirus
   genomes (99 for hrvA, 33 for hrvB and 59 for hrvC), and its reference
   sequence (`<hrv-key>.fa`) is the consensus sequence of that model, not a
-  GenBank sequence. Feature annotation is based on the RefSeq sequences
-  NC_001617 (A), NC_001490 (B) and NC_009996 (C), but model coordinates
-  are not RefSeq coordinates.
+  GenBank sequence. The feature coordinates were transferred from earlier
+  single-sequence models of the RefSeq sequences NC_001617 (A), NC_001490 (B)
+  and NC_009996 (C), so features follow those RefSeqs' annotation, but model
+  coordinates are not RefSeq coordinates.
 
 * All 3 of the model genomes have been modified slightly on the 3' end to have polyA tails of consistent length and facilitate consistent behavior across the models. 
 ---
