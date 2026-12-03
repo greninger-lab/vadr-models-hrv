@@ -48,6 +48,20 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
 v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
+   Notes on the results:
+   * Each species has its own model library, and VADR does not check
+     that a sequence belongs to the species you chose: short sequences
+     of another species often pass. Choose \<hrv-key\> from your own
+     species assignment, for example by BLAST against reference genomes.
+   * The serotype (the subgroup in the output) is taken from the most
+     similar typed sequence in the model's classification alignment
+     (`<hrv-key>.stk`), compared over VP1. For a sequence that does not
+     cover enough of VP1 (for example a VP4/VP2 or 5' UTR amplicon),
+     VADR compares over the region the sequence does cover and reports
+     the ALT_REGION_CLASSIFICATION_NN alert. Serotypes reported with
+     that alert, especially together with INDEFINITE_CLASSIFICATION_NN,
+     are less reliable.
+
 5. After running the `v-annotate.pl` command in step 4, there will be a number of files
    generated in the `<output-directory-to-create>`. Among these files, there are 5-column
    tab-delimited feature table files that end with the suffix `.tbl`. There is a separate
@@ -60,8 +74,12 @@ v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --mkey <hrv-key
 
 ---
 ## <a name="hrvmodels"></a>HRV VADR model library
-* The VADR model libraries for HRV annotation were developed using representative RefSeq sequences
-  NC_001617(A), NC_001490(B) and NC_009996(C).​
+* Each HRV model was built from a multiple sequence alignment of rhinovirus
+  genomes (99 for hrvA, 33 for hrvB and 59 for hrvC), and its reference
+  sequence (`<hrv-key>.fa`) is the consensus sequence of that model, not a
+  GenBank sequence. Feature annotation is based on the RefSeq sequences
+  NC_001617 (A), NC_001490 (B) and NC_009996 (C), but model coordinates
+  are not RefSeq coordinates.
 
 * All 3 of the model genomes have been modified slightly on the 3' end to have polyA tails of consistent length and facilitate consistent behavior across the models. 
 ---
