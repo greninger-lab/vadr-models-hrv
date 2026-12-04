@@ -45,8 +45,13 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
    must indicate the HRV species hrvA, hrvB or hrvC as \<hrv-key\>.
 
 ```
-v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --nn_lowidclass 0.85 --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
+
+   `--nn_lowidclass 0.85` reports the LOW_ID_CLASSIFICATION_NN alert when a
+   sequence is less than 85% identical to its most similar typed sequence
+   (the default is 75%), which marks most sequences of another HRV species
+   and of types not represented in the model.
 
    Notes on the results:
    * Each species has its own model library, and VADR does not check
