@@ -104,6 +104,8 @@ v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --nn_lowidclass
   reference. Adding them changes each model's consensus sequence, so `hrvA.fa`,
   `hrvC.fa` and the `#=GC RF` annotation of both alignments were regenerated to
   match; the model lengths and all feature coordinates are unchanged.
+
+* One classification reference was removed from `hrvC.stk`: `PP194068.1`, labeled C25. Its VP1 falls within the 13% divergence threshold of the A7 prototype, and the rest of its genome is also most similar to species A, so it could give a species A sequence a C25 classification. C25 remains covered by `JF317013.1`. `hrvC.fa` and the `#=GC RF` annotation were regenerated to the new consensus, as above.
 ---
 
 ## <a name="docs"> Additional VADR documentation

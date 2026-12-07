@@ -6,7 +6,7 @@
   "description": "hrvC.fa",
   "number-of-letters": 7280,
   "number-of-sequences": 1,
-  "last-updated": "2026-12-07T06:26:00",
+  "last-updated": "2026-12-07T13:41:00",
   "number-of-volumes": 1,
   "bytes-total": 38885,
   "bytes-to-cache": 1926,
