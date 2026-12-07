@@ -14,14 +14,12 @@
 
 Steps for using VADR for HRV annotation:
 
-1. Download and install the latest version of VADR, following the
-   instructions on this [page](https://github.com/ncbi/vadr/tree/master).
-   Alternatively, you can use the StaPH-B VADR 1.6.4
-   docker image created by Curtis Kapsak (docker image names:
-   `staphb/vadr:1.6.4` and `staphb/vadr:latest`), available on 
-   [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
-   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
-   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.6.4).
+1. Download and install VADR version 1.7.1 or later (1.7.3
+   recommended), following the instructions on this
+   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions,
+   including 1.6.4 and 1.7, reject the hrvA and hrvC model files, do
+   not support the serotype classification used by these models, and
+   do not have the `--r_file` option used in step 4.
  
 2. Clone the latest HRV VADR model library from this repository. <!-- (current release v1.0)<br/>-->
    `git clone git@github.com:greninger-lab/vadr-models-hrv.git`<br/>
@@ -46,15 +44,28 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
    HRV sequences using the recommended command below. In addition, you
    must indicate the HRV species hrvA, hrvB or hrvC as \<hrv-key\>.
 
-   For hrvA, run:
 ```
-v-annotate.pl -r --r_file <hrv-models-dir-path>/hrvA.rpn.fa --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --nn_lowidclass 0.85 --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
-   For hrvB or hrvC, run:
-```
-v-annotate.pl -r --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
-```
+   `--nn_lowidclass 0.85` reports the LOW_ID_CLASSIFICATION_NN alert when a
+   sequence is less than 85% identical to its most similar typed sequence
+   (the default is 75%), which marks most sequences of another HRV species
+   and of types not represented in the model.
+
+   Notes on the results:
+   * Each species has its own model library, and VADR does not check
+     that a sequence belongs to the species you chose: short sequences
+     of another species often pass. Choose \<hrv-key\> from your own
+     species assignment, for example by BLAST against reference genomes.
+   * The serotype (the subgroup in the output) is taken from the most
+     similar typed sequence in the model's classification alignment
+     (`<hrv-key>.stk`), compared over VP1. For a sequence that does not
+     cover enough of VP1 (for example a VP4/VP2 or 5' UTR amplicon),
+     VADR compares over the region the sequence does cover and reports
+     the ALT_REGION_CLASSIFICATION_NN alert. Serotypes reported with
+     that alert, especially together with INDEFINITE_CLASSIFICATION_NN,
+     are less reliable.
 
 5. After running the `v-annotate.pl` command in step 4, there will be a number of files
    generated in the `<output-directory-to-create>`. Among these files, there are 5-column
@@ -68,8 +79,13 @@ v-annotate.pl -r --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-an
 
 ---
 ## <a name="hrvmodels"></a>HRV VADR model library
-* The VADR model libraries for HRV annotation were developed using representative RefSeq sequences
-  NC_001617(A), NC_001490(B) and NC_009996(C).​
+* Each HRV model was built from a multiple sequence alignment of rhinovirus
+  genomes (99 for hrvA, 33 for hrvB and 59 for hrvC), and its reference
+  sequence (`<hrv-key>.fa`) is the consensus sequence of that model, not a
+  GenBank sequence. The feature coordinates were transferred from earlier
+  single-sequence models of the RefSeq sequences NC_001617 (A), NC_001490 (B)
+  and NC_009996 (C), so features follow those RefSeqs' annotation, but model
+  coordinates are not RefSeq coordinates.
 
 * All 3 of the model genomes have been modified slightly on the 3' end to have polyA tails of consistent length and facilitate consistent behavior across the models. 
 ---
