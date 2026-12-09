@@ -88,6 +88,24 @@ v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --nn_lowidclass
   coordinates are not RefSeq coordinates.
 
 * All 3 of the model genomes have been modified slightly on the 3' end to have polyA tails of consistent length and facilitate consistent behavior across the models. 
+
+* Nine classification references in `hrvA.stk` and `hrvC.stk` carried a serotype
+  label that their own VP1 sequence does not support, and have been relabeled.
+  Each reference's VP1 was compared with the prototype strain of every assigned
+  type, and relabeled to the type whose prototype it falls within the published
+  VP1 nucleotide divergence threshold of (13% for species A and C, 12% for
+  species B; McIntyre et al., 2013). Three of the nine are types that have since
+  been abolished and merged into another type (A44, A95 and A98, into A29, A8
+  and A54).
+
+* Five references were added. A104 and A108 in hrvA, and C58 and C59 in hrvC, are
+  serotypes the libraries did not previously cover. The fifth, A16 in hrvA, replaces
+  the reference that the relabeling above moved to A81, so that A16 keeps a
+  reference. Adding them changes each model's consensus sequence, so `hrvA.fa`,
+  `hrvC.fa` and the `#=GC RF` annotation of both alignments were regenerated to
+  match; the model lengths and all feature coordinates are unchanged.
+
+* One classification reference was removed from `hrvC.stk`: `PP194068.1`, labeled C25. Its VP1 falls within the 13% divergence threshold of the A7 prototype, and the rest of its genome is also most similar to species A, so it could give a species A sequence a C25 classification. C25 remains covered by `JF317013.1`. `hrvC.fa` and the `#=GC RF` annotation were regenerated to the new consensus, as above.
 ---
 
 ## <a name="docs"> Additional VADR documentation
@@ -129,6 +147,15 @@ v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --nn_lowidclass
   validation and annotation of virus sequence submissions to
   GenBank.* BMC Bioinformatics 21, 211
   (2020). https://doi.org/10.1186/s12859-020-3537-3
+
+* The serotype assignment criterion and the prototype strains used for the
+  classification references are from:
+  Chloe L McIntyre, Nick J Knowles, Peter Simmonds; *Proposals for the
+  classification of human rhinovirus species A, B and C into genotypically
+  assigned types.* J Gen Virol 94, 1791-1806
+  (2013). https://doi.org/10.1099/vir.0.053686-0
+  and the Picornaviridae Study Group type tables at
+  https://www.picornastudygroup.com/
 
 * This page was adapted for HRV from [Mpox virus annotation](https://github.com/ncbi/vadr/wiki/Mpox-virus-annotation)
 
