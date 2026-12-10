@@ -14,12 +14,13 @@
 
 Steps for using VADR for HRV annotation:
 
-1. Download and install VADR version 1.7.1 or later (1.7.3
-   recommended), following the instructions on this
-   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions,
-   including 1.6.4 and 1.7, reject the hrvA and hrvC model files, do
-   not support the serotype classification used by these models, and
-   do not have the `--r_file` option used in step 4.
+1. Download and install VADR version 1.8 or later, following the
+   instructions on this
+   [page](https://github.com/ncbi/vadr/tree/master). Earlier versions
+   do not have the `--ncf` option used in step 4. Versions before
+   1.7.1, including 1.6.4 and 1.7, also reject the hrvA and hrvC model
+   files, do not support the serotype classification used by these
+   models, and do not have the `--r_file` option.
  
 2. Clone the latest HRV VADR model library from this repository. <!-- (current release v1.0)<br/>-->
    `git clone git@github.com:greninger-lab/vadr-models-hrv.git`<br/>
@@ -45,8 +46,15 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 8
    must indicate the HRV species hrvA, hrvB or hrvC as \<hrv-key\>.
 
 ```
-v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --nn_lowidclass 0.85 --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl -r --r_file <hrv-models-dir-path>/<hrv-key>.rpn.fa --ncf drop --nn_lowidclass 0.85 --mkey <hrv-key> --mdir <hrv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
+
+   `--ncf drop` sets the policy for non-coding features (in these models the
+   5' and 3' UTRs) that have a fatal alert: the feature is dropped from the
+   output instead of the sequence failing. The default is `fail`, under which
+   a complete genome whose UTR ends are incomplete or divergent fails on a
+   LOW_FEATURE_SIMILARITY_START or LOW_FEATURE_SIMILARITY_END alert in a UTR
+   even though its coding regions annotate correctly.
 
    `--nn_lowidclass 0.85` reports the LOW_ID_CLASSIFICATION_NN alert when a
    sequence is less than 85% identical to its most similar typed sequence
